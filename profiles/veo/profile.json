@@ -1,0 +1,20 @@
+{
+  "id": "veo",
+  "brand": "Veo",
+  "title": "Veo Tasks by Ace Data Cloud",
+  "kind": "video",
+  "scope": "veo.tasks:read",
+  "tool": "veo_get_existing_task",
+  "resourceUri": "ui://veo-task-viewer/v1.html",
+  "taskApi": "/veo/tasks",
+  "modelPrefix": null,
+  "version": "0.1.0",
+  "attribution": "View your Ace Data Cloud Veo tasks.",
+  "searchTerms": [
+    "Veo",
+    "Veo task status",
+    "Ace Data Cloud"
+  ],
+  "releaseStatus": "implementation_candidate_not_submitted",
+  "policyApproval": "pending verified publisher, product identity and App Review"
+}

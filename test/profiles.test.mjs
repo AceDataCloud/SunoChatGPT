@@ -23,21 +23,30 @@ function fixture(profile, overrides = {}) {
     tenant_id: "one",
     state: "succeeded",
     finished_at: 123,
-    response: {
-      success: true,
-      data: [
-        {
-          title: '<img src=x onerror="secret">',
-          duration: 8,
-          width: 1280,
-          height: 720,
-          video_url: "secret-preview",
-          image_url: "secret-image",
-          audio_url: "secret-audio",
-          prompt: "private prompt",
-        },
-      ],
-    },
+    response:
+      profile.id === "wan"
+        ? {
+            success: true,
+            state: "completed",
+            video_width: 1280,
+            video_height: 720,
+            video_url: "secret-preview",
+          }
+        : {
+            success: true,
+            data: [
+              {
+                title: '<img src=x onerror="secret">',
+                duration: 8,
+                width: 1280,
+                height: 720,
+                video_url: "secret-preview",
+                image_url: "secret-image",
+                audio_url: "secret-audio",
+                prompt: "private prompt",
+              },
+            ],
+          },
     ...overrides,
   };
 }
@@ -108,6 +117,15 @@ for (const id of PROFILE_IDS) {
         body: "{}",
       });
       assert.equal(denied.status, 403);
+      const wrongAudience = await fetch(url, {
+        method: "POST",
+        headers: {
+          "content-type": "application/json",
+          authorization: `Bearer ${await signed(profile, "https://different.example.invalid/mcp")}`,
+        },
+        body: "{}",
+      });
+      assert.equal(wrongAudience.status, 401);
       await client.connect(
         new StreamableHTTPClientTransport(url, {
           requestInit: {
@@ -123,6 +141,9 @@ for (const id of PROFILE_IDS) {
         [profile.tool],
       );
       assert.equal(tools[0]._meta.ui.resourceUri, profile.resourceUri);
+      assert.equal(tools[0].annotations.readOnlyHint, true);
+      assert.equal(tools[0].annotations.destructiveHint, false);
+      assert.equal(tools[0].annotations.openWorldHint, false);
       assert.deepEqual(tools[0]._meta.securitySchemes[0].scopes, [
         profile.scope,
       ]);
@@ -137,6 +158,7 @@ for (const id of PROFILE_IDS) {
       assert.ok(resource.text.includes(`${profile.brand} task viewer`));
       assert.ok(!resource.text.includes("<iframe"));
       assert.deepEqual(resource._meta.ui.csp.resourceDomains, []);
+      assert.deepEqual(resource._meta.ui.csp.connectDomains, []);
       const result = await client.callTool({
         name: profile.tool,
         arguments: { task_id: "owned-task" },
@@ -196,7 +218,7 @@ for (const id of PROFILE_IDS) {
       assert.ok(!serialized.includes(secret));
     assert.equal(
       result.assets[0].duration_seconds,
-      profile.kind === "image" ? undefined : 8,
+      profile.kind === "image" || profile.id === "wan" ? undefined : 8,
     );
     assert.equal(
       result.assets[0].width,
@@ -312,7 +334,7 @@ for (const id of PROFILE_IDS) {
     });
     assert.ok(
       elements.tracks.children[0].textContent.includes(
-        '<img src=x onerror="secret">',
+        id === "wan" ? "Wan result 1" : '<img src=x onerror="secret">',
       ),
     );
     assert.equal(elements.tracks.children[0].innerHTML, undefined);
@@ -340,6 +362,28 @@ for (const id of PROFILE_IDS) {
     assert.equal(elements.refresh.disabled, true);
   });
 }
+test("Veo, Seedream and Wan require terminal readback before showing result metadata", () => {
+  for (const id of ["veo", "seedream", "wan"]) {
+    const profile = getProfile(id);
+    const unfinished = taskView(
+      "same",
+      fixture(profile, { finished_at: null }),
+      profile,
+    );
+    assert.equal(unfinished.terminal, false);
+    assert.deepEqual(unfinished.assets, []);
+  }
+  const veo = getProfile("veo");
+  const result = taskView(
+    "same",
+    fixture(veo, {
+      response: { success: true, data: [{ state: "processing", width: 1280 }] },
+    }),
+    veo,
+  );
+  assert.equal(result.terminal, false);
+  assert.deepEqual(result.assets, []);
+});
 test("GPT Image requires finished_at and rejects other OpenAI image families", async () => {
   const profile = getProfile("gpt-image");
   for (const row of [

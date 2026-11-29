@@ -16,11 +16,23 @@ const PROCESSING = new Set([
   "in_progress",
 ]);
 const PENDING = new Set(["pending", "queued", "submitted", "waiting"]);
-function itemsFrom(response) {
-  if (Array.isArray(response.data)) return response.data;
-  if (response.data && typeof response.data === "object")
-    return [response.data];
-  return [];
+const TERMINAL_READBACK_PROFILES = new Set(["veo", "seedream", "wan"]);
+function itemsFrom(response, profile) {
+  if (profile.id === "wan") {
+    // Wan's task response carries video dimensions at the top level.
+    return [{ width: response.video_width, height: response.video_height }];
+  }
+  const items = Array.isArray(response.data)
+    ? response.data
+    : response.data && typeof response.data === "object"
+      ? [response.data]
+      : [];
+  if (profile.id !== "veo") return items;
+  // Some Veo entries have their own progress state within a completed task.
+  return items.filter((item) => {
+    const itemState = item?.state ?? item?.status;
+    return itemState == null || COMPLETE.has(String(itemState).toLowerCase());
+  });
 }
 function number(value, max) {
   return typeof value === "number" &&
@@ -60,7 +72,15 @@ function taskState(raw, task, response, items, profile) {
   let complete = false;
   // Never upgrade running/queued states just because preview media or success flags exist.
   if (!failed && !PROCESSING.has(raw) && !PENDING.has(raw)) {
-    if (profile.id === "gpt-image")
+    if (TERMINAL_READBACK_PROFILES.has(profile.id)) {
+      const finishedAt =
+        Number.isFinite(task.finished_at) && task.finished_at > 0;
+      const hasResult =
+        profile.id === "wan"
+          ? COMPLETE.has(String(response.state ?? "").toLowerCase())
+          : items.length > 0;
+      complete = finishedAt && response.success === true && hasResult;
+    } else if (profile.id === "gpt-image")
       complete = Number.isFinite(task.finished_at) && task.finished_at > 0;
     else if (profile.id === "suno")
       complete = response.success === true && (!raw || COMPLETE.has(raw));
@@ -89,8 +109,11 @@ function taskState(raw, task, response, items, profile) {
 export function taskView(taskId, task, profile = getProfile()) {
   const response =
     task.response && typeof task.response === "object" ? task.response : {};
-  const raw = String(task.state ?? task.status ?? "").toLowerCase();
-  const items = itemsFrom(response)
+  const taskStatus = task.state ?? task.status;
+  const raw = String(
+    taskStatus ?? (profile.id === "wan" ? response.state : "") ?? "",
+  ).toLowerCase();
+  const items = itemsFrom(response, profile)
     .filter((x) => x && typeof x === "object")
     .slice(0, 20);
   const state = taskState(raw, task, response, items, profile);

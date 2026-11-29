@@ -68,7 +68,7 @@ export function createMcpServer({
         readOnlyHint: true,
         destructiveHint: false,
         idempotentHint: true,
-        openWorldHint: true,
+        openWorldHint: false,
       },
       securitySchemes,
       _meta: {
