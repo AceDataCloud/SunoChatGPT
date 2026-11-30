@@ -10,11 +10,14 @@ Each configuration runs one service independently. `APP_PROFILE` selects exactly
 | [happyhorse](happyhorse/README.md) | HappyHorse | video duration/dimensions, per-item failure |
 | [gpt-image](gpt-image/README.md) | GPT Image | image dimensions; original gpt-image family + finished_at |
 | [nano-banana](nano-banana/README.md) | Nano Banana | image dimensions; original nano-banana family |
+| [veo](veo/README.md) | Veo | video duration and frame dimensions |
+| [seedream](seedream/README.md) | Seedream | image dimensions |
+| [wan](wan/README.md) | Wan | video dimensions |
 
 No process exposes another profile's tool or accepts service/model overrides. Every scope is still proposed; none is permission to create scopes in production. Every trusted readback must validate original service/model, owner/tenant and revocation before returning the envelope. Asset URLs, previews and prompts are not returned.
 
-## Multi-App policy check, 2026-10-18
+## Review requirements
 
-The canonical https://developers.openai.com/apps-sdk/app-submission-guidelines/ and .md requests returned HTTP 403. The official OpenAI GitHub maintained readiness checklist was readable, but no exact rule allowing/prohibiting similar or service-brand independent App listings was established. An org:openai code search for "duplicate apps" produced zero results; absence of search results is not a policy conclusion. We therefore implement independent runtime candidates without creating OpenAI App records, identities, submissions or accepting terms. Full brand/rights/similar-App/media policy is an explicit release gate; there is no invented blanket prohibition used to avoid implementation.
+The current submission flow uses a plugin ZIP, a verified publisher identity and one connected remote MCP server per plugin. These local profiles expose a read-only tool bounded to the connected Ace Data Cloud account. Their annotations describe that boundary with `readOnlyHint: true`, `destructiveHint: false` and `openWorldHint: false`. Product naming, independent utility and authority to use a logo still require review for the actual listing. [Plugin guidelines](https://developers.openai.com/plugins/plugin-guidelines) · [Submission](https://developers.openai.com/plugins/deploy/submission)
 
 Technical sources: OpenAI openai-apps-sdk-examples@18cc38e78a968712c357bacdc3c79fead5bfc6b4 (mcp_app_basics_node and authenticated_server_python). Service readback source facts pinned in service-contract-sources.json. We do not modify shared MCPs/PlatformBackend/Gateway auth.

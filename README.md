@@ -76,7 +76,7 @@ npm test
 npm audit --audit-level=high
 ```
 
-Select exactly one independently runnable candidate with `APP_PROFILE=suno`, `seedance`, `happyhorse`, `gpt-image` or `nano-banana`. Each deployment exposes one service only; see [profile-specific bilingual guides and runtime/listing drafts](profiles/README.md). All scopes still require production implementation.
+Select one `APP_PROFILE` from the [service profile guide](profiles/README.md). Veo, Seedream and Wan are new source candidates, each with a separate native tool, widget and proposed OAuth scope. Each deployment exposes one service. The published v0.2.0 author archives cover the five original profiles.
 
 The widget uses the real `@modelcontextprotocol/ext-apps` bridge, receives tool results, and calls the server with the same ID on refresh. The server uses `registerAppTool`, `registerAppResource`, the MCP App MIME type and exact CSP domains. Building this UI is product implementation; it is not a product screenshot or ChatGPT acceptance proof.
 

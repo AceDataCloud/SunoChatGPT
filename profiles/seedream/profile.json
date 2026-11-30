@@ -1,0 +1,20 @@
+{
+  "id": "seedream",
+  "brand": "Seedream",
+  "title": "Seedream Tasks by Ace Data Cloud",
+  "kind": "image",
+  "scope": "seedream.tasks:read",
+  "tool": "seedream_get_existing_task",
+  "resourceUri": "ui://seedream-task-viewer/v1.html",
+  "taskApi": "/seedream/tasks",
+  "modelPrefix": null,
+  "version": "0.1.0",
+  "attribution": "View your Ace Data Cloud Seedream tasks.",
+  "searchTerms": [
+    "Seedream",
+    "Seedream task status",
+    "Ace Data Cloud"
+  ],
+  "releaseStatus": "implementation_candidate_not_submitted",
+  "policyApproval": "pending verified publisher, product identity and App Review"
+}

@@ -1,0 +1,20 @@
+{
+  "id": "wan",
+  "brand": "Wan",
+  "title": "Wan Tasks by Ace Data Cloud",
+  "kind": "video",
+  "scope": "wan.tasks:read",
+  "tool": "wan_get_existing_task",
+  "resourceUri": "ui://wan-task-viewer/v1.html",
+  "taskApi": "/wan/tasks",
+  "modelPrefix": null,
+  "version": "0.1.0",
+  "attribution": "View your Ace Data Cloud Wan tasks.",
+  "searchTerms": [
+    "Wan",
+    "Wan task status",
+    "Ace Data Cloud"
+  ],
+  "releaseStatus": "implementation_candidate_not_submitted",
+  "policyApproval": "pending verified publisher, product identity and App Review"
+}

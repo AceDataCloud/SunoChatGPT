@@ -6,6 +6,9 @@ export const PROFILE_IDS = Object.freeze([
   "happyhorse",
   "gpt-image",
   "nano-banana",
+  "veo",
+  "seedream",
+  "wan",
 ]);
 export function getProfile(id = process.env.APP_PROFILE ?? "suno") {
   if (!PROFILE_IDS.includes(id)) throw new Error("Unknown app profile");

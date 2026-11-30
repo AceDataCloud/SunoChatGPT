@@ -1,0 +1,40 @@
+{
+  "schema_notice": "INTERNAL DRAFT, not an official manifest or approved submission",
+  "profile": "wan",
+  "proposed_title": "Wan Tasks by Ace Data Cloud",
+  "provider": "Ace Data Cloud",
+  "not_official_brand_app": true,
+  "short_description": "Check a Wan task already owned by your Ace Data Cloud account.",
+  "search_terms": [
+    "Wan",
+    "Wan task status",
+    "Ace Data Cloud"
+  ],
+  "category_candidate": "Subject to review",
+  "tool": "wan_get_existing_task",
+  "auth": {
+    "type": "oauth2",
+    "scopes": [
+      "wan.tasks:read"
+    ],
+    "registered": false
+  },
+  "capability": "read an owned existing task; same-ID refresh; no new generation, delete, payment or media download/playback",
+  "result_fields": [
+    "state",
+    "terminal",
+    "task_id",
+    "service",
+    "assets.kind",
+    "assets.title",
+    "video dimensions"
+  ],
+  "privacy_policy_url": "https://platform.acedata.cloud/documents/privacy",
+  "install_url": null,
+  "submission_id": null,
+  "submitted": false,
+  "published": false,
+  "brand_rights_verified": false,
+  "multi_app_policy_verified": false,
+  "media_policy_verified": false
+}
