@@ -1,5 +1,7 @@
 # Suno Tasks by Ace Data Cloud for ChatGPT
 
+> **Current Suno plugin for ChatGPT and Codex.** SunoMCP now distributes the OAuth-connected music and task tools. Other portable service plugins are listed in the distribution guide. The tagged Apps SDK release and this repository preserve the historical task viewer, shared auth adapter and nine profile configurations. [Current release](https://github.com/AceDataCloud/SunoMCP/releases/tag/openai-ace-suno-2026.1207.1) · [Download plugin ZIP](https://github.com/AceDataCloud/SunoMCP/releases/download/openai-ace-suno-2026.1207.1/ace-suno-2026.1207.1.zip) · [Service plugin guide](https://github.com/AceDataCloud/SunoMCP/tree/main/openai) · [All service plugins](https://github.com/AceDataCloud/MCPs/blob/main/docs/openai-plugins.md)
+
 **Implementation preview. Not deployed or listed in the ChatGPT App Directory.** Independently provided by **Ace Data Cloud**, not the official Suno app. Candidate title and third-party naming require rights and policy review before submission.
 
 Read [简体中文](docs/README_zh_Hans.md) · [Current pricing and access](https://platform.acedata.cloud/models?utm_source=github&utm_medium=referral&utm_campaign=evergreen&utm_content=sunochatgpt_readme_pricing) · [Privacy policy](https://platform.acedata.cloud/documents/privacy)
